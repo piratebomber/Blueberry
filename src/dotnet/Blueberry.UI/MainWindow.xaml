@@ -1,0 +1,33 @@
+<Window x:Class="Blueberry.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Blueberry" Height="420" Width="720">
+  <Grid Margin="8">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+      <TextBox x:Name="NameBox" Width="240" Margin="0,0,8,0" PlaceholderText="Name"/>
+      <Button Content="Create Namespace" Click="OnCreate"/>
+    </StackPanel>
+
+    <ListView x:Name="NsList" Grid.Row="1">
+      <ListView.View>
+        <GridView>
+          <GridViewColumn Header="ID" DisplayMemberBinding="{Binding Id}" Width="260"/>
+          <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" Width="160"/>
+          <GridViewColumn Header="Root" DisplayMemberBinding="{Binding Root}" Width="260"/>
+        </GridView>
+      </ListView.View>
+    </ListView>
+
+    <StackPanel Orientation="Horizontal" Grid.Row="2" Margin="0,8,0,0">
+      <Button Content="Refresh" Margin="0,0,8,0" Click="OnRefresh"/>
+      <Button Content="Shell" Margin="0,0,8,0" Click="OnShell"/>
+      <Button Content="Delete" Click="OnDelete"/>
+    </StackPanel>
+  </Grid>
+</Window>
